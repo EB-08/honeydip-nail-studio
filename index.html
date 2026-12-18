@@ -4,205 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honeydip nail studio</title>
-<meta name="claude:search" content="A sample website for a fictional nail salon called Honeydip Nail Studio. Visitors browse a priced services menu, try polish shades on a set of drawn nails, and fill in a booking request form. Berry and blush pink design with illustrated polish bottles, like a boutique beauty salon homepage.">
-<meta name="description" content="Honeydip Nail Studio: gel, BIAB, acrylics and nail art. Book your appointment online.">
+<meta name="claude:search" content="A sample website for a fictional nail salon called Honeydip Nail Studio. Visitors browse a priced treatment menu, preview polish shades and nail shapes on a large glossy nail tip, and send a booking request. Upmarket boutique salon look with a deep lacquer red hero, a fanned polish swatch wheel and refined serif type.">
+<meta name="description" content="Honeydip Nail Studio: gel, BIAB, extensions and nail art. Book your appointment online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbe4e8,#1f0a12);
---ink:light-dark(#2a0a16,#fbe4e8);
---berry:light-dark(#6b0f2a,#3a0817);
---blush:light-dark(#f7cdd5,#4a1424);
---coral:#ff5a47;
---card:light-dark(#fff6f7,#2b0f19);
---muted:light-dark(#7a4a58,#d9a9b6);
---line:light-dark(#ecb9c4,#5a2233)}
+--bg:light-dark(#ffffff,#130b0d);
+--ink:light-dark(#1b1416,#f3e6e3);
+--soft:light-dark(#6d5d60,#bfa9ad);
+--red:light-dark(#8c1028,#6a0c1f);
+--blush:light-dark(#f4e6e3,#241518);
+--line:light-dark(#e6d6d3,#3a2a2d);
+--field:light-dark(#ffffff,#1b1114)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(44px,6.4vw,76px)}h2{font-size:clamp(36px,4.6vw,54px)}h3{font-size:26px}
 a{color:inherit}
-img,svg{max-width:100%}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--coral);color:#2a0a16;font:600 16px Outfit,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+svg{max-width:100%}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:var(--ink);color:var(--bg);font:600 15px Manrope,sans-serif;text-decoration:none;border:1px solid var(--ink);cursor:pointer;border-radius:2px;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.light{background:#fff;color:#1b1416;border-color:#fff}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.note{font-size:13px;color:var(--soft)}
 
-/* nav */
-header{position:sticky;top:0;z-index:5;background:var(--berry);color:#fbe4e8}
-nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
-.logo{font:400 26px "DM Serif Display",serif;text-decoration:none;margin-right:auto}
-.logo i{color:var(--coral)}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{text-decoration:none;opacity:.9;padding:10px 0}
-nav .links a:hover{opacity:1;text-decoration:underline}
-nav .btn{min-height:42px;padding:0 20px}
-@media(max-width:640px){nav .links{display:none}}
+/* nav + hero share the red field */
+.top{background:var(--red);color:#fbeff0}
+nav{display:flex;align-items:center;gap:28px;max-width:1180px;margin:0 auto;padding:18px max(5vw,16px);flex-wrap:wrap}
+.logo{font:500 28px "Cormorant Garamond",serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:28px}
+nav .links a{text-decoration:none;font-size:15px;opacity:.85;padding:12px 0}
+nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 22px}
+@media(max-width:680px){nav .links{display:none}}
+.hero{padding-top:clamp(16px,3vw,40px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .txt{padding-bottom:clamp(48px,7vw,110px)}
+.hero p{font-size:18px;opacity:.88;max-width:36ch;margin:0 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero dl{display:flex;gap:20px clamp(24px,4vw,40px);margin:48px 0 0;flex-wrap:wrap}
+.hero dt{font:500 34px "Cormorant Garamond",serif;line-height:1}
+.hero dd{margin:6px 0 0;font-size:14px;opacity:.75}
+.fan{width:100%;height:auto;display:block}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.fan{max-width:520px;margin:0 auto}}
 
-/* hero */
-.hero{background:var(--berry);color:#fbe4e8;padding-top:clamp(24px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero p{font-size:18px;max-width:34ch;opacity:.92}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.hero .facts{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
-.hero .facts b{display:block;font:400 30px "DM Serif Display",serif;color:var(--coral)}
-.hero .facts span{font-size:14px;opacity:.85}
-.bottles{width:100%;height:auto;display:block}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.bottles{max-width:460px;margin:0 auto}}
+/* menu */
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:4px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{min-height:48px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;padding:0 2px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 72px}
+.item{padding:22px 0;border-bottom:1px solid var(--line)}
+.item .row{display:flex;align-items:baseline;gap:12px}
+.item h3{margin:0;font-size:25px}
+.item .dots{flex:1;border-bottom:1px dotted var(--soft);opacity:.5;transform:translateY(-6px)}
+.item .price{font:600 24px "Cormorant Garamond",serif}
+.item p{margin:4px 0 0;color:var(--soft);font-size:15px}
 
-/* services */
-.svc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 28px}
-.svc-tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--berry);background:transparent;color:var(--ink);font:500 15px Outfit,sans-serif;cursor:pointer}
-:root[data-theme=dark] .svc-tabs button,.svc-tabs button{border-color:var(--line)}
-.svc-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.item h3{margin:0;font-size:21px}
-.item .price{font:400 22px "DM Serif Display",serif;color:var(--berry)}
-:root[data-theme=dark] .item .price{color:var(--coral)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .item .price{color:var(--coral)}}
-.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px}
-.item small{color:var(--muted)}
-
-/* shade picker */
+/* shades */
 .shades{background:var(--blush)}
-.shades .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-@media(max-width:760px){.shades .wrap{grid-template-columns:1fr}}
-.hand{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
-.sw{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
-.sw button{width:52px;height:52px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);cursor:pointer;position:relative}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.shades .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:800px){.shades .wrap{grid-template-columns:1fr}}
+.tipbox{aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;background:var(--field);display:grid;place-items:center;border-radius:2px}
+.tip{width:62%;height:auto}
+.shade-name{font:500 34px "Cormorant Garamond",serif;margin:0}
+.shade-desc{color:var(--soft);margin:2px 0 24px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:12px;max-width:400px;margin-bottom:28px}
+.sw button{aspect-ratio:1;width:100%;min-height:44px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline-offset:4px}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink)}
+.lab{font-size:14px;font-weight:600;margin:0 0 10px}
 .shape{display:flex;gap:8px;flex-wrap:wrap}
-.shape button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Outfit,sans-serif;cursor:pointer}
-.shape button[aria-pressed=true]{border-color:var(--ink)}
-.shade-name{font:400 28px "DM Serif Display",serif;margin:4px 0 0}
+.shape button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;border-radius:2px}
+.shape button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 
 /* booking */
-.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
-@media(max-width:820px){.book .wrap{grid-template-columns:1fr}}
-form{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px)}
+@media(max-width:860px){.book .wrap{grid-template-columns:1fr}}
+.steps{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
+.steps b{font:500 24px "Cormorant Garamond",serif;line-height:1;min-width:24px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 form .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:1fr}}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,select,textarea{font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:90px;resize:vertical}
-.times{display:flex;flex-wrap:wrap;gap:8px}
-.times button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Outfit,sans-serif;cursor:pointer}
+label{display:grid;gap:8px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:2px;padding:12px 14px;min-height:50px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 1px var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:8px}
+.times button{min-height:46px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;border-radius:2px}
 .times button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.summary{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
-.summary b{font:400 26px "DM Serif Display",serif}
-.done{grid-column:1/-1;background:var(--blush);border-radius:16px;padding:18px}
-.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
-.steps svg{width:44px;height:44px}
+.times button:disabled{color:var(--soft);opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.summary{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.summary b{font:600 32px "Cormorant Garamond",serif}
+.done{grid-column:1/-1;background:var(--blush);padding:20px 22px;border-left:2px solid var(--red)}
+.err{grid-column:1/-1;margin:0;color:var(--red);font-weight:500}
+:root[data-theme=dark] .err{color:#ff8a9d}
 
 /* visit */
-.visit{background:var(--berry);color:#fbe4e8}
-.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
-.hours{width:100%;border-collapse:collapse}
-.hours td{padding:8px 0;border-bottom:1px solid rgba(251,228,232,.2)}
+.visit{background:var(--red);color:#fbeff0}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:48px}
+.visit p{opacity:.9}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:10px 0;border-bottom:1px solid rgba(251,239,240,.18)}
 .hours td:last-child{text-align:right}
-.hours tr.today td{color:var(--coral);font-weight:600}
-footer{background:#14050b;color:#e9c1cb;padding:28px max(5vw,16px);font-size:14px}
+.hours tr.today td{font-weight:600}
+.hours tr.today td:first-child::after{content:" · today";font-weight:400;opacity:.7}
+footer{background:#1b1416;color:#cdb9bc;padding:28px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.note{font-size:13px;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 
+<div class="top">
 <header>
 <nav aria-label="Main">
-<a class="logo" href="#top">Honey<i>dip</i></a>
-<div class="links"><a href="#services">Services</a><a href="#shades">Shades</a><a href="#book">Book</a><a href="#visit">Visit</a></div>
-<a class="btn" href="#book">Book now</a>
+<a class="logo" href="#top">Honeydip</a>
+<div class="links"><a href="#services">Treatments</a><a href="#shades">Shades</a><a href="#visit">Visit</a></div>
+<a class="btn light" href="#book">Book</a>
 </nav>
 </header>
-
-<main id="top">
-<section class="hero band">
+<section class="hero band" id="top">
 <div class="wrap">
-<div>
-<h1>Nails that last, done with care</h1>
-<p>Gel, BIAB, acrylics and hand-painted nail art in a calm, friendly studio. Walk in glossy, walk out glossier.</p>
-<div class="cta"><a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#services">See prices</a></div>
-<div class="facts">
-<div><b>3 weeks</b><span>typical gel wear</span></div>
-<div><b>40+</b><span>shades in stock</span></div>
-<div><b>7 days</b><span>open every week</span></div>
+<div class="txt">
+<h1>Considered nails, beautifully finished</h1>
+<p>Gel, BIAB, extensions and hand-painted detail in a quiet studio. Unhurried appointments, careful prep and colour that lasts.</p>
+<div class="cta"><a class="btn light" href="#book">Book an appointment</a><a class="btn line" href="#services">View treatments</a></div>
+<dl>
+<div><dt>3 weeks</dt><dd>typical gel wear</dd></div>
+<div><dt>40+</dt><dd>shades in studio</dd></div>
+<div><dt>7 days</dt><dd>open every week</dd></div>
+</dl>
 </div>
-</div>
-<svg class="bottles" viewBox="0 0 560 440" role="img" aria-label="Three nail polish bottles in berry, coral and blush">
-<defs>
-<linearGradient id="glassA" x1="0" x2="1"><stop offset="0" stop-color="#c2185b"/><stop offset="1" stop-color="#7a0d33"/></linearGradient>
-<linearGradient id="glassB" x1="0" x2="1"><stop offset="0" stop-color="#ff7a63"/><stop offset="1" stop-color="#e2402c"/></linearGradient>
-<linearGradient id="glassC" x1="0" x2="1"><stop offset="0" stop-color="#ffd9df"/><stop offset="1" stop-color="#eaa7b4"/></linearGradient>
-<linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".35" stop-color="#7a7a7a"/><stop offset="1" stop-color="#141414"/></linearGradient>
-<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset=".4" stop-color="#fff1c4"/><stop offset="1" stop-color="#b8892f"/></linearGradient>
-</defs>
-<!-- shelf -->
-<ellipse cx="280" cy="400" rx="250" ry="22" fill="#4a0a1e"/>
-<!-- drips / blobs -->
-<circle cx="470" cy="90" r="34" fill="#ff5a47" opacity=".9"/>
-<circle cx="80" cy="140" r="18" fill="#f7cdd5" opacity=".8"/>
-<circle cx="510" cy="230" r="10" fill="#f7cdd5"/>
-<!-- left bottle: berry -->
-<g>
-<ellipse cx="135" cy="398" rx="86" ry="12" fill="#2a0410" opacity=".6"/>
-<rect x="58" y="230" width="154" height="166" rx="34" fill="url(#glassA)"/>
-<rect x="72" y="248" width="20" height="120" rx="10" fill="#fff" opacity=".35"/>
-<rect x="110" y="200" width="50" height="36" rx="6" fill="url(#gold)"/>
-<rect x="102" y="92" width="66" height="112" rx="12" fill="url(#cap)"/>
-<rect x="110" y="100" width="10" height="96" rx="5" fill="#fff" opacity=".25"/>
-<text x="135" y="330" text-anchor="middle" font-family="DM Serif Display,serif" font-size="22" fill="#fbe4e8">Cherry</text>
-</g>
-<!-- right bottle: blush -->
-<g>
-<ellipse cx="428" cy="398" rx="72" ry="10" fill="#2a0410" opacity=".6"/>
-<path d="M370 250 h116 a20 20 0 0 1 20 20 v108 a20 20 0 0 1-20 20 h-116 a20 20 0 0 1-20-20 v-108 a20 20 0 0 1 20-20z" fill="url(#glassC)"/>
-<rect x="362" y="264" width="14" height="100" rx="7" fill="#fff" opacity=".6"/>
-<rect x="408" y="224" width="40" height="30" rx="5" fill="url(#gold)"/>
-<path d="M404 130 h48 l6 96 h-60z" fill="url(#cap)"/>
-<text x="428" y="340" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="#6b0f2a">Ballet</text>
-</g>
-<!-- centre bottle: coral (front) -->
-<g>
-<ellipse cx="282" cy="404" rx="90" ry="13" fill="#2a0410" opacity=".7"/>
-<path d="M282 190 c70 0 96 50 96 110 c0 66-34 102-96 102 c-62 0-96-36-96-102 c0-60 26-110 96-110z" fill="url(#glassB)"/>
-<path d="M222 250 c-12 30-12 70 4 100" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none" opacity=".4"/>
-<rect x="256" y="160" width="52" height="38" rx="6" fill="url(#gold)"/>
-<rect x="250" y="40" width="64" height="126" rx="32" fill="url(#cap)"/>
-<rect x="260" y="54" width="10" height="100" rx="5" fill="#fff" opacity=".25"/>
-<text x="282" y="320" text-anchor="middle" font-family="DM Serif Display,serif" font-size="26" fill="#2a0a16">Honeydip</text>
-</g>
-</svg>
+<svg class="fan" id="fan" viewBox="-50 20 700 500" role="img" aria-label="A fanned polish swatch wheel showing eight nail tips in different shades"></svg>
 </div>
 </section>
+</div>
 
+<main>
 <section class="band" id="services">
 <div class="wrap">
-<h2>Services and prices</h2>
+<div class="menu-head">
+<div><h2>Treatments</h2><p class="lede" style="margin:0">Every appointment includes shaping, cuticle care and a hydrating finish.</p></div>
 <p class="note">Sample menu and prices for this demo site.</p>
-<div class="svc-tabs" role="group" aria-label="Service category" id="tabs"></div>
+</div>
+<div class="tabs" role="group" aria-label="Treatment category" id="tabs"></div>
 <div class="menu" id="menu"></div>
 </div>
 </section>
 
 <section class="band shades" id="shades">
 <div class="wrap">
-<svg class="hand" id="hand" viewBox="0 0 400 420" role="img" aria-label="A hand showing the selected nail shade"></svg>
+<div class="tipbox"><svg class="tip" id="tip" viewBox="-80 -140 160 270" role="img" aria-label="Preview of the selected shade and nail shape"></svg></div>
 <div>
-<h2>Try a shade before you book</h2>
-<p>Pick a colour and a nail shape to preview your set. Your choice carries straight into the booking form.</p>
-<p class="shade-name" id="shadeName">Cherry</p>
+<h2>Find your shade</h2>
+<p class="lede">Preview a colour and shape before you come in. Your choice carries into the booking form.</p>
+<p class="shade-name" id="shadeName"></p>
+<p class="shade-desc" id="shadeDesc"></p>
 <div class="sw" id="sw" role="group" aria-label="Polish shade"></div>
+<p class="lab">Shape</p>
 <div class="shape" id="shape" role="group" aria-label="Nail shape"></div>
 </div>
 </div>
@@ -211,31 +179,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band book" id="book">
 <div class="wrap">
 <div>
-<h2>Book your appointment</h2>
-<p>Choose a service, pick a time and we'll confirm by text within the hour during opening times.</p>
+<h2>Book an appointment</h2>
+<p class="lede">Send a request and we'll confirm by text within the hour during opening times.</p>
 <ol class="steps">
-<li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--coral)"/><path d="M14 22l5 5 11-11" stroke="#2a0a16" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div><b>Pick your treatment</b><br><span class="note">Prices shown include removal of our own gel.</span></div></li>
-<li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--coral)"/><circle cx="22" cy="22" r="10" stroke="#2a0a16" stroke-width="3" fill="none"/><path d="M22 16v6l4 3" stroke="#2a0a16" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>Choose a time</b><br><span class="note">Greyed-out slots are already taken.</span></div></li>
-<li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="var(--coral)"/><rect x="13" y="15" width="18" height="14" rx="3" stroke="#2a0a16" stroke-width="3" fill="none"/><path d="M14 17l8 6 8-6" stroke="#2a0a16" stroke-width="3" fill="none"/></svg><div><b>Get confirmed</b><br><span class="note">Free cancellation up to 24 hours before.</span></div></li>
+<li><b>1</b><div>Choose your treatment and shade<br><span class="note">Removal of our own gel is included.</span></div></li>
+<li><b>2</b><div>Pick a date and time<br><span class="note">Taken slots are crossed out.</span></div></li>
+<li><b>3</b><div>We confirm by text<br><span class="note">Free changes up to 24 hours before.</span></div></li>
 </ol>
 </div>
 <form id="form" novalidate>
-<label class="full">Service
-<select id="service" required></select></label>
+<label class="full">Treatment
+<select id="service"></select></label>
 <label>Shade
 <select id="shade"></select></label>
 <label>Date
-<input type="date" id="date" required></label>
-<div class="full"><span style="font-weight:500;font-size:15px">Time</span>
-<div class="times" id="times" role="group" aria-label="Time slot" style="margin-top:6px"></div></div>
+<input type="date" id="date"></label>
+<div class="full"><span style="font-size:14px;font-weight:600">Time</span>
+<div class="times" id="times" role="group" aria-label="Time slot"></div></div>
 <label>Name
-<input id="name" autocomplete="name" required></label>
+<input id="name" autocomplete="name"></label>
 <label>Mobile number
-<input id="phone" type="tel" autocomplete="tel" required></label>
-<label class="full">Anything we should know?
-<textarea id="notes" placeholder="Inspiration, allergies, length…"></textarea></label>
-<div class="summary"><div><span class="note">Estimated total</span><br><b id="total">£0</b> <span class="note" id="dur"></span></div><button class="btn" type="submit">Request booking</button></div>
-<p class="note full" id="err" role="alert"></p>
+<input id="phone" type="tel" autocomplete="tel"></label>
+<label class="full">Notes <span class="note" style="font-weight:400">optional</span>
+<textarea id="notes" placeholder="Inspiration, allergies, length"></textarea></label>
+<p class="err" id="err" role="alert"></p>
+<div class="summary"><div><span class="note">Estimated total</span><br><b id="total"></b> <span class="note" id="dur"></span></div><button class="btn" type="submit">Request booking</button></div>
 </form>
 </div>
 </section>
@@ -243,72 +211,100 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band visit" id="visit">
 <div class="wrap">
 <div>
-<h2>Visit us</h2>
+<h2>Visit</h2>
 <p>12 Sample Street<br>Anytown AB1 2CD</p>
-<p>Phone: 020 5550 0123<br>hello@honeydip.example</p>
-<p style="font-size:13px;opacity:.75">Sample address and contact details.</p>
+<p>020 5550 0123<br>hello@honeydip.example</p>
+<p style="font-size:13px;opacity:.7">Sample address and contact details.</p>
 </div>
 <div>
 <h3>Opening hours</h3>
 <table class="hours"><tbody id="hours"></tbody></table>
 </div>
 <div>
-<h3>Good to know</h3>
-<p>Please arrive 5 minutes early. Running late? Call us and we'll do our best to fit you in. Gift vouchers available in the studio.</p>
-<a class="btn" href="#book">Book now</a>
+<h3>Before you arrive</h3>
+<p>Please arrive five minutes early. If you're running late, call and we'll do our best to keep your slot. Gift vouchers are available in the studio.</p>
+<a class="btn light" href="#book">Book now</a>
 </div>
 </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Honeydip Nail Studio. Demo website, not a real business.</span><span>Built as a sample site</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Honeydip Nail Studio</span><span>Demo website, not a real business</span></div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const services=[
-{cat:"Gel",name:"Gel manicure",price:28,min:45,d:"Shape, cuticle care and long-wear gel colour."},
-{cat:"Gel",name:"Gel pedicure",price:35,min:60,d:"Soak, scrub, hard-skin removal and gel colour."},
-{cat:"Gel",name:"Gel removal",price:10,min:20,d:"Gentle soak-off, file and nourishing oil."},
+{cat:"Gel",name:"Gel manicure",price:28,min:45,d:"Long-wear gel colour with a high-gloss finish."},
+{cat:"Gel",name:"Gel pedicure",price:35,min:60,d:"Soak, exfoliation, hard-skin care and gel colour."},
+{cat:"Gel",name:"Gel removal",price:10,min:20,d:"Gentle soak-off, buff and nourishing oil."},
 {cat:"BIAB",name:"BIAB overlay",price:38,min:60,d:"Builder gel to strengthen and grow natural nails."},
-{cat:"BIAB",name:"BIAB infill",price:34,min:50,d:"Rebalance growth from 3 to 4 weeks."},
-{cat:"Extensions",name:"Acrylic full set",price:45,min:75,d:"Tips or forms, any length and shape."},
+{cat:"BIAB",name:"BIAB infill",price:34,min:50,d:"Rebalance three to four weeks of growth."},
+{cat:"Extensions",name:"Acrylic full set",price:45,min:75,d:"Sculpted to any length and shape."},
 {cat:"Extensions",name:"Acrylic infill",price:32,min:55,d:"Fill growth and refresh colour."},
-{cat:"Extensions",name:"Gel-X extensions",price:50,min:80,d:"Lightweight soft-gel tips, natural look."},
-{cat:"Art",name:"French tips",price:8,min:15,d:"Classic, coloured or micro French. Add-on."},
-{cat:"Art",name:"Chrome or cat-eye",price:7,min:10,d:"Mirror chrome or magnetic shimmer. Add-on."},
-{cat:"Art",name:"Hand-painted art",price:15,min:30,d:"Florals, characters, abstract. From price, per set."}
+{cat:"Extensions",name:"Gel-X extensions",price:50,min:80,d:"Lightweight soft-gel tips with a natural finish."},
+{cat:"Detail",name:"French finish",price:8,min:15,d:"Classic, micro or coloured tips. Add-on."},
+{cat:"Detail",name:"Chrome or cat-eye",price:7,min:10,d:"Mirror chrome or magnetic shimmer. Add-on."},
+{cat:"Detail",name:"Hand-painted art",price:15,min:30,d:"Fine-line, floral or abstract. Price from, per set."}
 ];
 const cats=["All",...new Set(services.map(s=>s.cat))];
 let cat="All";
 const drawMenu=()=>{
 $("tabs").innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
-$("menu").innerHTML=services.filter(s=>cat==="All"||s.cat===cat).map(s=>`<div class="item"><h3>${s.name}</h3><span class="price">£${s.price}</span><p>${s.d} <small>· ${s.min} min</small></p></div>`).join("");
+$("menu").innerHTML=services.filter(s=>cat==="All"||s.cat===cat).map(s=>`<div class="item"><div class="row"><h3>${s.name}</h3><span class="dots"></span><span class="price">£${s.price}</span></div><p>${s.d} ${s.min} min.</p></div>`).join("");
 };
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawMenu()}});
 drawMenu();
 
-/* shades */
-const shades=[["Cherry","#b0123f"],["Coral crush","#ff5a47"],["Ballet","#f4c6cf"],["Milk bath","#f7efe8"],["Espresso","#4a2a22"],["Lilac haze","#b9a3e3"],["Midnight","#1c2240"],["Gold leaf","#d4a943"]];
-const shapes={Almond:"M-15 40 V-6 C-15 -30 -4 -44 0 -48 C4 -44 15 -30 15 -6 V40 Z",Square:"M-15 40 V-40 Q-15 -44 -11 -44 H11 Q15 -44 15 -40 V40 Z",Coffin:"M-15 40 V-4 L-8 -46 H8 L15 -4 V40 Z",Round:"M-15 40 V-24 A15 15 0 0 1 15 -24 V40 Z"};
+/* shades and shapes */
+const shades=[
+["Cherry lacquer","#9e0f2e","Deep red with a cool undertone."],
+["Ballet","#f2c9cf","Sheer milky pink, the clean-girl classic."],
+["Milk","#f4eee9","Soft opaque white with warmth."],
+["Nude cashmere","#c99a86","Warm beige that flatters most skin tones."],
+["Rosewood","#8e4b55","Dusty mauve-brown for every season."],
+["Espresso","#3e2420","Rich near-black brown."],
+["Sage","#9fae96","Muted green with grey softness."],
+["Midnight","#1d2340","Inky navy, almost black."]
+];
+const shapes={
+Almond:"M-50 70 V-10 C-50 -62 -20 -96 0 -104 C20 -96 50 -62 50 -10 V70 Q0 104 -50 70Z",
+Oval:"M-50 70 V-30 C-50 -82 -28 -100 0 -100 C28 -100 50 -82 50 -30 V70 Q0 104 -50 70Z",
+Square:"M-50 70 V-90 Q-50 -100 -40 -100 H40 Q50 -100 50 -90 V70 Q0 104 -50 70Z",
+Coffin:"M-50 70 V-20 L-24 -104 H24 L50 -20 V70 Q0 104 -50 70Z",
+Stiletto:"M-50 70 V-10 C-50 -50 -14 -92 0 -122 C14 -92 50 -50 50 -10 V70 Q0 104 -50 70Z"
+};
 let shade=0,shape="Almond";
-const fingers=[[132,140,-10,1],[180,104,-3,1.08],[230,104,4,1.08],[276,136,11,.98],[96,268,-42,.95]];
-const drawHand=()=>{
-const [nm,col]=shades[shade];
-const nails=fingers.map(([x,y,r,s])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-23" y="-34" width="46" height="200" rx="23" fill="#e9b59b"/><rect x="-23" y="-34" width="12" height="200" rx="6" fill="#f6cdb6" opacity=".6"/><path d="${shapes[shape]}" fill="${col}" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/><path d="M-9 30 V-10 C-9 -22 -6 -28 -4 -30" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/></g>`).join("");
-$("hand").innerHTML=`<ellipse cx="200" cy="400" rx="150" ry="14" fill="#6b0f2a" opacity=".18"/>${nails}<path d="M100 240 C92 330 120 412 205 412 C290 412 318 340 306 240 C302 210 290 196 268 196 L132 196 C112 196 102 212 100 240Z" fill="#e9b59b"/><path d="M110 260 C112 330 140 380 190 392" stroke="#d39a80" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-$("shadeName").textContent=nm;
+const defs=`<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8a7f7a"/><stop offset=".5" stop-color="#e9e3df"/><stop offset="1" stop-color="#6f6560"/></linearGradient></defs>`;
+const tipSvg=(col,d)=>`<path d="${d}" fill="${col}"/><path d="${d}" fill="url(#sh)"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.5"/><path d="M-31 52 V-8 C-31 -40 -20 -62 -8 -74" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M22 -50 C28 -38 31 -24 31 -10" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+
+/* hero fan: tips on a swatch ring, pivot bottom centre */
+const drawFan=()=>{
+const n=shades.length,span=100;
+let g="";
+shades.forEach(([nm,col],i)=>{
+const a=-span/2+span*i/(n-1);
+g+=`<g transform="rotate(${a} 300 500)"><rect x="296" y="220" width="8" height="280" rx="4" fill="url(#metal)" opacity=".9"/><g transform="translate(300 150) scale(.72)">${tipSvg(col,shapes.Almond)}</g></g>`;
+});
+$("fan").innerHTML=defs+`<g transform="translate(8 10)" opacity=".18">${shades.map((_,i)=>{const a=-50+100*i/(n-1);return `<g transform="rotate(${a} 300 500) translate(300 150) scale(.72)"><path d="${shapes.Almond}" fill="#000"/></g>`}).join("")}</g>`+g+`<circle cx="300" cy="500" r="22" fill="url(#metal)"/><circle cx="300" cy="500" r="8" fill="#5c524e"/>`;
+};
+drawFan();
+
+const drawShade=()=>{
+const [nm,col,desc]=shades[shade];
+$("tip").innerHTML=defs+`<ellipse cx="6" cy="112" rx="58" ry="8" fill="#000" opacity=".08"/><g transform="scale(1.05)">${tipSvg(col,shapes[shape])}</g>`;
+$("shadeName").textContent=nm;$("shadeDesc").textContent=desc;
 $("sw").innerHTML=shades.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===shade}" data-i="${i}"></button>`).join("");
 $("shape").innerHTML=Object.keys(shapes).map(k=>`<button type="button" aria-pressed="${k===shape}" data-k="${k}">${k}</button>`).join("");
 $("shade").value=nm;
 };
-$("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(b){shade=+b.dataset.i;drawHand()}});
-$("shape").addEventListener("click",e=>{const b=e.target.closest("button");if(b){shape=b.dataset.k;drawHand()}});
+$("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(b){shade=+b.dataset.i;drawShade()}});
+$("shape").addEventListener("click",e=>{const b=e.target.closest("button");if(b){shape=b.dataset.k;drawShade()}});
 
 /* booking */
-$("service").innerHTML=services.map((s,i)=>`<option value="${i}">${s.name} · £${s.price}</option>`).join("");
+$("service").innerHTML=services.map((s,i)=>`<option value="${i}">${s.name}, £${s.price}</option>`).join("");
 $("shade").innerHTML=shades.map(([n])=>`<option>${n}</option>`).join("")+"<option>Decide in studio</option>";
-drawHand();
+drawShade();
 const pad=n=>String(n).padStart(2,"0");
 const now=new Date();
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -323,7 +319,7 @@ $("times").innerHTML=slots.map((t,i)=>{const taken=(seed+i*7)%4===0;return `<but
 $("times").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled){time=b.dataset.t;drawTimes()}});
 $("date").addEventListener("change",()=>{time="";drawTimes()});
 drawTimes();
-const sum=()=>{const s=services[$("service").value];$("total").textContent="£"+s.price;$("dur").textContent="· about "+s.min+" min"};
+const sum=()=>{const s=services[$("service").value];$("total").textContent="£"+s.price;$("dur").textContent="about "+s.min+" min"};
 $("service").addEventListener("change",sum);sum();
 
 $("form").addEventListener("submit",e=>{
@@ -338,19 +334,19 @@ $("err").textContent="";
 const s=services[$("service").value];
 const d=new Date($("date").value+"T12:00");
 const box=document.createElement("div");box.className="done";
-const h=document.createElement("h3");h.textContent="Request received";
+const h=document.createElement("h3");h.textContent="Request received";h.style.marginBottom="6px";
 const p=document.createElement("p");p.style.margin="0";
-p.textContent=`${$("name").value.trim()}, we've noted ${s.name} in ${$("shade").value} on ${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} at ${time}. On a live site this would send to the salon. This demo doesn't send anything.`;
+p.textContent=`Thank you, ${$("name").value.trim()}. ${s.name} in ${$("shade").value}, ${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} at ${time}. On a live site this would go to the salon; this demo doesn't send anything.`;
 box.append(h,p);
 const old=$("form").querySelector(".done");if(old)old.remove();
-$("form").append(box);
-$("form").reset();time="";$("date").value=iso(tmr);drawTimes();sum();drawHand();
+$("form").prepend(box);
+$("form").reset();time="";$("date").value=iso(tmr);drawTimes();sum();drawShade();
 });
 
 /* hours */
 const hours=[["Monday","10:00 – 18:00"],["Tuesday","10:00 – 18:00"],["Wednesday","10:00 – 20:00"],["Thursday","10:00 – 20:00"],["Friday","9:30 – 19:00"],["Saturday","9:00 – 18:00"],["Sunday","11:00 – 16:00"]];
 const today=(now.getDay()+6)%7;
-$("hours").innerHTML=hours.map(([d,h],i)=>`<tr class="${i===today?"today":""}"><td>${d}${i===today?" (today)":""}</td><td>${h}</td></tr>`).join("");
+$("hours").innerHTML=hours.map(([d,h],i)=>`<tr class="${i===today?"today":""}"><td>${d}</td><td>${h}</td></tr>`).join("");
 $("yr").textContent=now.getFullYear();
 }
 </script>
