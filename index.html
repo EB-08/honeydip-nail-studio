@@ -4,175 +4,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honeydip nail studio</title>
-<meta name="claude:search" content="A sample website for a fictional nail salon called Honeydip Nail Studio. Visitors browse a priced treatment menu, preview polish shades and nail shapes on a large glossy nail tip, and send a booking request. Upmarket boutique salon look with a deep lacquer red hero, a fanned polish swatch wheel and refined serif type.">
-<meta name="description" content="Honeydip Nail Studio: gel, BIAB, extensions and nail art. Book your appointment online.">
+<meta name="claude:search" content="A sample website for a fictional nail salon called Honeydip Nail Studio. Visitors browse a photo gallery of recent nail sets by style, read the treatment price list, and book an appointment with a deposit. Clean, light boutique salon design with large photography, soft blush sections and an elegant serif.">
+<meta name="description" content="Honeydip Nail Studio: gel, BIAB, extensions and nail art. See recent sets and book online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#130b0d);
---ink:light-dark(#1b1416,#f3e6e3);
---soft:light-dark(#6d5d60,#bfa9ad);
---red:light-dark(#8c1028,#6a0c1f);
---blush:light-dark(#f4e6e3,#241518);
---line:light-dark(#e6d6d3,#3a2a2d);
---field:light-dark(#ffffff,#1b1114)}
+--bg:light-dark(#ffffff,#141011);
+--blush:light-dark(#f7eeeb,#1f1819);
+--ink:light-dark(#1e1a1b,#f3ebe9);
+--soft:light-dark(#6f6466,#b5a7a9);
+--line:light-dark(#eadfdc,#342a2c);
+--accent:light-dark(#8a2e45,#e59aae);
+--field:light-dark(#ffffff,#1a1415)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
-h1{font-size:clamp(44px,6.4vw,76px)}h2{font-size:clamp(36px,4.6vw,54px)}h3{font-size:26px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04;margin:0 0 .4em;letter-spacing:-.005em}
+h1{font-size:clamp(46px,6.6vw,84px)}h2{font-size:clamp(38px,4.8vw,60px)}h3{font-size:26px}
+h1 em,h2 em{font-style:italic}
+p{margin:0 0 1em}
 a{color:inherit}
-svg{max-width:100%}
-.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.lede{font-size:18px;color:var(--soft);max-width:46ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;background:var(--ink);color:var(--bg);font:600 15px Manrope,sans-serif;text-decoration:none;border:1px solid var(--ink);cursor:pointer;border-radius:2px;transition:opacity .2s}
-.btn:hover{opacity:.85}
-.btn.light{background:#fff;color:#1b1416;border-color:#fff}
-.btn.line{background:transparent;color:inherit;border-color:currentColor}
-:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:44ch}
 .note{font-size:13px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 30px;background:var(--ink);color:var(--bg);font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink);border-radius:999px;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.line{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-/* nav + hero share the red field */
-.top{background:var(--red);color:#fbeff0}
-nav{display:flex;align-items:center;gap:28px;max-width:1180px;margin:0 auto;padding:18px max(5vw,16px);flex-wrap:wrap}
-.logo{font:500 28px "Cormorant Garamond",serif;text-decoration:none;margin-right:auto}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:32px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
+.logo{font:400 30px "Instrument Serif",serif;text-decoration:none;margin-right:auto}
 nav .links{display:flex;gap:28px}
-nav .links a{text-decoration:none;font-size:15px;opacity:.85;padding:12px 0}
-nav .links a:hover{opacity:1}
+nav .links a{text-decoration:none;font-size:15px;color:var(--soft);padding:12px 0}
+nav .links a:hover{color:var(--ink)}
 nav .btn{min-height:44px;padding:0 22px}
-@media(max-width:680px){nav .links{display:none}}
-.hero{padding-top:clamp(16px,3vw,40px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:end}
-.hero .txt{padding-bottom:clamp(48px,7vw,110px)}
-.hero p{font-size:18px;opacity:.88;max-width:36ch;margin:0 0 32px}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--blush);min-height:min(86vh,820px)}
+.hero .txt{padding:clamp(48px,7vw,104px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero .txt>*{max-width:560px}
+.hero .kicker{color:var(--accent);font-weight:500;margin-bottom:18px}
+.hero p.lede{margin-bottom:34px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero dl{display:flex;gap:20px clamp(24px,4vw,40px);margin:48px 0 0;flex-wrap:wrap}
-.hero dt{font:500 34px "Cormorant Garamond",serif;line-height:1}
-.hero dd{margin:6px 0 0;font-size:14px;opacity:.75}
-.fan{width:100%;height:auto;display:block}
-@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.fan{max-width:520px;margin:0 auto}}
+.hero figure{margin:0;position:relative;overflow:hidden}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero figure{height:70vw;max-height:560px;order:-1}}
 
-/* menu */
-.menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.tabs{display:flex;gap:4px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
-.tabs button{min-height:48px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;padding:0 2px}
-.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 72px}
-.item{padding:22px 0;border-bottom:1px solid var(--line)}
+/* promises */
+.promise{border-bottom:1px solid var(--line)}
+.promise .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 56px}
+.promise h3{font-size:24px;margin-bottom:6px}
+.promise p{color:var(--soft);margin:0;font-size:15px}
+.promise.band{padding-block:clamp(40px,5vw,64px)}
+
+/* gallery */
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px 16px;margin-bottom:24px}
+.grid button{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;text-align:left;color:inherit;font:inherit}
+.grid .ph{overflow:hidden;border-radius:6px;background:var(--blush)}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+.grid button:hover img{transform:scale(1.03)}
+.grid .cap{display:flex;justify-content:space-between;gap:12px;padding:10px 2px 0;font-size:14px}
+.grid .cap span:last-child{color:var(--soft)}
+dialog{border:0;padding:0;max-width:min(980px,94vw);width:100%;background:var(--bg);color:var(--ink);border-radius:8px}
+dialog::backdrop{background:rgba(20,14,16,.72)}
+.lb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.lb img{width:100%;height:100%;max-height:82vh;object-fit:cover}
+.lb .info{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:6px}
+.lb .x{align-self:flex-end;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.lb .info .btn{margin-top:auto}
+@media(max-width:700px){.lb{grid-template-columns:1fr}.lb img{max-height:52vh}}
+
+/* treatments */
+.treat{background:var(--blush)}
+.treat .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.treat figure{margin:0;position:sticky;top:96px}
+.treat figure img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:860px){.treat .wrap{grid-template-columns:1fr}.treat figure{position:static}.treat figure img{aspect-ratio:16/10}}
+.cat{margin-top:36px}
+.cat h3{font-size:30px;padding-bottom:10px;border-bottom:1px solid var(--ink);margin:0}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
 .item .row{display:flex;align-items:baseline;gap:12px}
-.item h3{margin:0;font-size:25px}
-.item .dots{flex:1;border-bottom:1px dotted var(--soft);opacity:.5;transform:translateY(-6px)}
-.item .price{font:600 24px "Cormorant Garamond",serif}
-.item p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.item b{font-weight:500}
+.item .dots{flex:1;border-bottom:1px dotted var(--soft);opacity:.45;transform:translateY(-5px)}
+.item .price{font-weight:500}
+.item p{margin:2px 0 0;color:var(--soft);font-size:14px}
 
-/* shades */
-.shades{background:var(--blush)}
-.shades .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-@media(max-width:800px){.shades .wrap{grid-template-columns:1fr}}
-.tipbox{aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;background:var(--field);display:grid;place-items:center;border-radius:2px}
-.tip{width:62%;height:auto}
-.shade-name{font:500 34px "Cormorant Garamond",serif;margin:0}
-.shade-desc{color:var(--soft);margin:2px 0 24px}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:12px;max-width:400px;margin-bottom:28px}
-.sw button{aspect-ratio:1;width:100%;min-height:44px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline-offset:4px}
-.sw button[aria-pressed=true]{outline:2px solid var(--ink)}
-.lab{font-size:14px;font-weight:600;margin:0 0 10px}
-.shape{display:flex;gap:8px;flex-wrap:wrap}
-.shape button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;border-radius:2px}
-.shape button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:36px}
+.rev{border:1px dashed var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:240px}
+.rev .stars{display:flex;gap:4px}
+.rev .stars svg{width:18px;height:18px;fill:none;stroke:var(--line);stroke-width:1.5}
+.rev q{font:400 24px/1.25 "Instrument Serif",serif;color:var(--soft);quotes:"\201C" "\201D"}
+.rev .who{margin-top:auto;font-size:14px;color:var(--soft)}
+.ph-tag{display:inline-block;background:var(--blush);color:var(--accent);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
 
 /* booking */
+.book{border-top:1px solid var(--line)}
 .book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px)}
-@media(max-width:860px){.book .wrap{grid-template-columns:1fr}}
-.steps{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
-.steps li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
-.steps b{font:500 24px "Cormorant Garamond",serif;line-height:1;min-width:24px}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.book .wrap{grid-template-columns:1fr}}
+.steps{list-style:none;margin:32px 0 0;padding:0}
+.steps li{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps span{font:400 28px/1 "Instrument Serif",serif;color:var(--accent);min-width:22px}
+.steps p{margin:0;color:var(--soft);font-size:14px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--blush);border-radius:8px;padding:clamp(22px,3.5vw,40px)}
 form .full{grid-column:1/-1}
-@media(max-width:520px){form{grid-template-columns:1fr}}
-label{display:grid;gap:8px;font-size:14px;font-weight:600}
-input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:2px;padding:12px 14px;min-height:50px;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 1px var(--ink)}
-textarea{min-height:100px;resize:vertical}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:8px}
-.times button{min-height:46px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;border-radius:2px}
+@media(max-width:540px){form{grid-template-columns:1fr}}
+label{display:grid;gap:8px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:50px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:8px}
+.times button{min-height:46px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Inter,sans-serif;border-radius:6px;cursor:pointer}
 .times button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.times button:disabled{color:var(--soft);opacity:.45;cursor:not-allowed;text-decoration:line-through}
-.summary{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
-.summary b{font:600 32px "Cormorant Garamond",serif}
-.done{grid-column:1/-1;background:var(--blush);padding:20px 22px;border-left:2px solid var(--red)}
-.err{grid-column:1/-1;margin:0;color:var(--red);font-weight:500}
-:root[data-theme=dark] .err{color:#ff8a9d}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.look{grid-column:1/-1;display:none;align-items:center;gap:14px;background:var(--field);border-radius:6px;padding:10px}
+.look.on{display:flex}
+.look img{width:56px;height:56px;object-fit:cover;border-radius:4px}
+.look button{margin-left:auto;min-height:44px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:14px Inter,sans-serif}
+.pay{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:6px}
+.pay .row{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.pay .row.big{font-size:17px;font-weight:600}
+.pay .btn{margin-top:14px;width:100%}
+.err{grid-column:1/-1;margin:0;color:var(--accent);font-weight:500}
+.err:empty{display:none}
+.done{grid-column:1/-1;background:var(--field);border-left:2px solid var(--accent);padding:18px 20px;border-radius:4px}
+.done h3{margin-bottom:4px}
+.done p{margin:0}
 
 /* visit */
-.visit{background:var(--red);color:#fbeff0}
-.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:48px}
-.visit p{opacity:.9}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+.visit figure{margin:0}.visit figure img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media(max-width:480px){.vgrid{grid-template-columns:1fr}}
 .hours{width:100%;border-collapse:collapse;font-size:15px}
-.hours td{padding:10px 0;border-bottom:1px solid rgba(251,239,240,.18)}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right}
-.hours tr.today td{font-weight:600}
-.hours tr.today td:first-child::after{content:" · today";font-weight:400;opacity:.7}
-footer{background:#1b1416;color:#cdb9bc;padding:28px max(5vw,16px);font-size:14px}
+.hours tr.today td{font-weight:600;color:var(--accent)}
+footer{background:var(--blush);padding:32px max(5vw,16px);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+footer .logo{font-size:26px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grid img,.btn{transition:none}.grid button:hover img{transform:none}}
 </style>
 </head>
 <body>
 
-<div class="top">
 <header>
 <nav aria-label="Main">
 <a class="logo" href="#top">Honeydip</a>
-<div class="links"><a href="#services">Treatments</a><a href="#shades">Shades</a><a href="#visit">Visit</a></div>
-<a class="btn light" href="#book">Book</a>
+<div class="links"><a href="#work">Recent sets</a><a href="#treatments">Treatments</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></div>
+<a class="btn" href="#book">Book now</a>
 </nav>
 </header>
-<section class="hero band" id="top">
-<div class="wrap">
+
+<main id="top">
+<section class="hero">
 <div class="txt">
-<h1>Considered nails, beautifully finished</h1>
-<p>Gel, BIAB, extensions and hand-painted detail in a quiet studio. Unhurried appointments, careful prep and colour that lasts.</p>
-<div class="cta"><a class="btn light" href="#book">Book an appointment</a><a class="btn line" href="#services">View treatments</a></div>
-<dl>
-<div><dt>3 weeks</dt><dd>typical gel wear</dd></div>
-<div><dt>40+</dt><dd>shades in studio</dd></div>
-<div><dt>7 days</dt><dd>open every week</dd></div>
-</dl>
+<p class="kicker">Gel · BIAB · Extensions · Nail art</p>
+<h1>Nails you'll keep <em>looking at</em></h1>
+<p class="lede">A calm studio for long-wear manicures, natural-nail strengthening and detailed nail art. Take your time choosing, we'll take our time doing.</p>
+<div class="cta"><a class="btn" href="#book">Book an appointment</a><a class="btn line" href="#work">See recent sets</a></div>
 </div>
-<svg class="fan" id="fan" viewBox="-50 20 700 500" role="img" aria-label="A fanned polish swatch wheel showing eight nail tips in different shades"></svg>
-</div>
+<figure><img src="img/hero.jpg" alt="Hand with a long almond French manicure and gold rings resting on red faux fur" fetchpriority="high"></figure>
 </section>
-</div>
 
-<main>
-<section class="band" id="services">
+<section class="band promise">
 <div class="wrap">
-<div class="menu-head">
-<div><h2>Treatments</h2><p class="lede" style="margin:0">Every appointment includes shaping, cuticle care and a hydrating finish.</p></div>
-<p class="note">Sample menu and prices for this demo site.</p>
-</div>
-<div class="tabs" role="group" aria-label="Treatment category" id="tabs"></div>
-<div class="menu" id="menu"></div>
+<div><h3>Hygiene first</h3><p>Metal tools sterilised between every client. Files and buffers are single-use.</p></div>
+<div><h3>Made to last</h3><p>Careful prep and quality gels, built for around three weeks of wear.</p></div>
+<div><h3>Easy booking</h3><p>Reserve online with a £10 deposit, taken off your total on the day.</p></div>
 </div>
 </section>
 
-<section class="band shades" id="shades">
+<section class="band" id="work">
 <div class="wrap">
-<div class="tipbox"><svg class="tip" id="tip" viewBox="-80 -140 160 270" role="img" aria-label="Preview of the selected shade and nail shape"></svg></div>
+<div class="ghead">
+<div><h2>Recent sets</h2><p class="lede" style="margin:0">Tap any set to see the details and book the same look.</p></div>
+<div class="chips" id="filters" role="group" aria-label="Filter by style"></div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">Sample gallery using free stock photos from Pexels. A live site would show the salon's own work.</p>
+</div>
+</section>
+
+<dialog id="lb" aria-label="Nail set details">
+<div class="lb">
+<img id="lbImg" src="" alt="">
+<div class="info">
+<button class="x" id="lbClose" aria-label="Close">×</button>
+<h3 id="lbTitle" style="font-size:36px"></h3>
+<p id="lbDesc" style="color:var(--soft)"></p>
+<p><b>Treatment:</b> <span id="lbSvc"></span><br><b>From:</b> <span id="lbPrice"></span></p>
+<button class="btn" id="lbBook" type="button">Book this look</button>
+</div>
+</div>
+</dialog>
+
+<section class="band treat" id="treatments">
+<div class="wrap">
+<figure><img src="img/studio.jpg" alt="Nail technician in black gloves working on a client's manicure beside a curing lamp" loading="lazy"></figure>
 <div>
-<h2>Find your shade</h2>
-<p class="lede">Preview a colour and shape before you come in. Your choice carries into the booking form.</p>
-<p class="shade-name" id="shadeName"></p>
-<p class="shade-desc" id="shadeDesc"></p>
-<div class="sw" id="sw" role="group" aria-label="Polish shade"></div>
-<p class="lab">Shape</p>
-<div class="shape" id="shape" role="group" aria-label="Nail shape"></div>
+<h2>Treatments</h2>
+<p class="lede">Every appointment includes shaping, cuticle care and a nourishing finish.</p>
+<div id="menu"></div>
+<p class="note" style="margin-top:20px">Sample price list for this demo site.</p>
 </div>
+</div>
+</section>
+
+<section class="band" id="reviews">
+<div class="wrap">
+<div class="ghead" style="margin:0">
+<div><h2>Kind words</h2><p class="lede" style="margin:0">What clients say after their appointment.</p></div>
+<span class="ph-tag">Placeholder: real reviews go here</span>
+</div>
+<div class="revs" id="revs"></div>
+<p class="note" style="margin-top:16px">On a live site this section shows the salon's genuine Google reviews or favourites from Instagram. No reviews are invented here.</p>
 </div>
 </section>
 
@@ -180,60 +240,80 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="wrap">
 <div>
 <h2>Book an appointment</h2>
-<p class="lede">Send a request and we'll confirm by text within the hour during opening times.</p>
+<p class="lede">Choose a treatment and time, then secure it with a £10 deposit.</p>
 <ol class="steps">
-<li><b>1</b><div>Choose your treatment and shade<br><span class="note">Removal of our own gel is included.</span></div></li>
-<li><b>2</b><div>Pick a date and time<br><span class="note">Taken slots are crossed out.</span></div></li>
-<li><b>3</b><div>We confirm by text<br><span class="note">Free changes up to 24 hours before.</span></div></li>
+<li><span>1</span><div><b>Pick your treatment and time</b><p>Crossed-out times are already taken.</p></div></li>
+<li><span>2</span><div><b>Pay a £10 deposit</b><p>Secure card payment. It comes off your total on the day.</p></div></li>
+<li><span>3</span><div><b>Get your confirmation</b><p>You and the studio both get an email straight away.</p></div></li>
 </ol>
+<p class="note" style="margin-top:20px">Free changes up to 24 hours before. Deposits for missed appointments aren't refunded.</p>
 </div>
 <form id="form" novalidate>
+<div class="look full" id="look"><img id="lookImg" src="" alt=""><div><span class="note">Inspiration</span><br><b id="lookName"></b></div><button type="button" id="lookClear">Remove</button></div>
 <label class="full">Treatment
 <select id="service"></select></label>
-<label>Shade
-<select id="shade"></select></label>
 <label>Date
 <input type="date" id="date"></label>
-<div class="full"><span style="font-size:14px;font-weight:600">Time</span>
+<label>Length
+<select id="length"><option>Natural or short</option><option>Medium</option><option>Long</option><option>Not sure yet</option></select></label>
+<div class="full"><span style="font-size:14px;font-weight:500">Time</span>
 <div class="times" id="times" role="group" aria-label="Time slot"></div></div>
 <label>Name
 <input id="name" autocomplete="name"></label>
-<label>Mobile number
+<label>Email
+<input id="email" type="email" autocomplete="email"></label>
+<label class="full">Mobile number
 <input id="phone" type="tel" autocomplete="tel"></label>
 <label class="full">Notes <span class="note" style="font-weight:400">optional</span>
-<textarea id="notes" placeholder="Inspiration, allergies, length"></textarea></label>
+<textarea id="notes" placeholder="Colour ideas, allergies, anything we should know"></textarea></label>
 <p class="err" id="err" role="alert"></p>
-<div class="summary"><div><span class="note">Estimated total</span><br><b id="total"></b> <span class="note" id="dur"></span></div><button class="btn" type="submit">Request booking</button></div>
+<div class="pay">
+<div class="row"><span>Treatment total</span><span id="tot"></span></div>
+<div class="row"><span>Pay in studio</span><span id="rest"></span></div>
+<div class="row big"><span>Deposit due now</span><span>£10</span></div>
+<button class="btn" type="submit" id="submit">Continue to £10 deposit</button>
+</div>
 </form>
+</div>
 </div>
 </section>
 
-<section class="band visit" id="visit">
+<section class="band visit" id="visit" style="background:var(--blush)">
 <div class="wrap">
+<figure><img src="img/process.jpg" alt="Technician filing a client's nails at a tidy salon desk" loading="lazy"></figure>
 <div>
-<h2>Visit</h2>
+<h2>Visit the studio</h2>
+<p class="lede">Please arrive five minutes early. Running late? Call us and we'll do our best to keep your slot.</p>
+<div class="vgrid">
+<div>
+<h3>Find us</h3>
 <p>12 Sample Street<br>Anytown AB1 2CD</p>
 <p>020 5550 0123<br>hello@honeydip.example</p>
-<p style="font-size:13px;opacity:.7">Sample address and contact details.</p>
+<p class="note">Sample address and contact details.</p>
 </div>
 <div>
 <h3>Opening hours</h3>
 <table class="hours"><tbody id="hours"></tbody></table>
 </div>
-<div>
-<h3>Before you arrive</h3>
-<p>Please arrive five minutes early. If you're running late, call and we'll do our best to keep your slot. Gift vouchers are available in the studio.</p>
-<a class="btn light" href="#book">Book now</a>
+</div>
 </div>
 </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Honeydip Nail Studio</span><span>Demo website, not a real business</span></div></footer>
+<footer><div class="wrap"><span class="logo">Honeydip</span><span>© <span id="yr"></span> Honeydip Nail Studio · Demo website, not a real business · Photos from Pexels</span></div></footer>
 
 <script>
 {
+/* ===== Setup: fill these in to switch on real bookings =====
+   formspree: your form ID from formspree.io (e.g. "xyzabcd"). Bookings are emailed to the salon.
+   stripeLink: a Stripe Payment Link for the £10 deposit (e.g. "https://buy.stripe.com/test_...").
+   Leave either blank and the form runs in demo mode. */
+const CONFIG={formspree:"",stripeLink:"",deposit:10};
+
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 const services=[
 {cat:"Gel",name:"Gel manicure",price:28,min:45,d:"Long-wear gel colour with a high-gloss finish."},
 {cat:"Gel",name:"Gel pedicure",price:35,min:60,d:"Soak, exfoliation, hard-skin care and gel colour."},
@@ -247,64 +327,56 @@ const services=[
 {cat:"Detail",name:"Chrome or cat-eye",price:7,min:10,d:"Mirror chrome or magnetic shimmer. Add-on."},
 {cat:"Detail",name:"Hand-painted art",price:15,min:30,d:"Fine-line, floral or abstract. Price from, per set."}
 ];
-const cats=["All",...new Set(services.map(s=>s.cat))];
-let cat="All";
-const drawMenu=()=>{
-$("tabs").innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
-$("menu").innerHTML=services.filter(s=>cat==="All"||s.cat===cat).map(s=>`<div class="item"><div class="row"><h3>${s.name}</h3><span class="dots"></span><span class="price">£${s.price}</span></div><p>${s.d} ${s.min} min.</p></div>`).join("");
-};
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawMenu()}});
-drawMenu();
+const svcIdx=n=>services.findIndex(s=>s.name===n);
 
-/* shades and shapes */
-const shades=[
-["Cherry lacquer","#9e0f2e","Deep red with a cool undertone."],
-["Ballet","#f2c9cf","Sheer milky pink, the clean-girl classic."],
-["Milk","#f4eee9","Soft opaque white with warmth."],
-["Nude cashmere","#c99a86","Warm beige that flatters most skin tones."],
-["Rosewood","#8e4b55","Dusty mauve-brown for every season."],
-["Espresso","#3e2420","Rich near-black brown."],
-["Sage","#9fae96","Muted green with grey softness."],
-["Midnight","#1d2340","Inky navy, almost black."]
+const sets=[
+{img:"g-french",t:"Soft French square",tag:"French",svc:"Gel-X extensions",d:"Sheer pink base with a crisp white tip and a tiny heart accent."},
+{img:"g-glazed",t:"Glazed nude",tag:"Natural",svc:"BIAB overlay",d:"Strengthening builder gel in a sheer nude with a glassy finish."},
+{img:"g-coral",t:"Coral almond",tag:"Colour",svc:"Gel manicure",d:"Bright coral gel, high shine, medium almond."},
+{img:"g-almond-art",t:"Blush with gold flecks",tag:"Art",svc:"Hand-painted art",d:"Soft blush almonds with hand-placed gold detail."},
+{img:"g-french-white",t:"Long square French",tag:"French",svc:"Acrylic full set",d:"Statement-length square with a clean milky tip."},
+{img:"g-cherry",t:"Cherry red",tag:"Colour",svc:"Gel manicure",d:"The classic. Deep glossy red on short rounded nails."},
+{img:"g-milky",t:"Milky white",tag:"Natural",svc:"BIAB overlay",d:"Soft opaque milk shade, short and natural."},
+{img:"g-pink-art",t:"Pink with line art",tag:"Art",svc:"Hand-painted art",d:"Candy pink with fine white line detail on accent nails."},
+{img:"g-nude",t:"Cashmere nude",tag:"Natural",svc:"Gel manicure",d:"Warm greige gel on short square nails."}
 ];
-const shapes={
-Almond:"M-50 70 V-10 C-50 -62 -20 -96 0 -104 C20 -96 50 -62 50 -10 V70 Q0 104 -50 70Z",
-Oval:"M-50 70 V-30 C-50 -82 -28 -100 0 -100 C28 -100 50 -82 50 -30 V70 Q0 104 -50 70Z",
-Square:"M-50 70 V-90 Q-50 -100 -40 -100 H40 Q50 -100 50 -90 V70 Q0 104 -50 70Z",
-Coffin:"M-50 70 V-20 L-24 -104 H24 L50 -20 V70 Q0 104 -50 70Z",
-Stiletto:"M-50 70 V-10 C-50 -50 -14 -92 0 -122 C14 -92 50 -50 50 -10 V70 Q0 104 -50 70Z"
-};
-let shade=0,shape="Almond";
-const defs=`<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8a7f7a"/><stop offset=".5" stop-color="#e9e3df"/><stop offset="1" stop-color="#6f6560"/></linearGradient></defs>`;
-const tipSvg=(col,d)=>`<path d="${d}" fill="${col}"/><path d="${d}" fill="url(#sh)"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.5"/><path d="M-31 52 V-8 C-31 -40 -20 -62 -8 -74" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M22 -50 C28 -38 31 -24 31 -10" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+const tags=["All",...new Set(sets.map(s=>s.tag))];
+let tag="All",cur=-1,look=-1;
 
-/* hero fan: tips on a swatch ring, pivot bottom centre */
-const drawFan=()=>{
-const n=shades.length,span=100;
-let g="";
-shades.forEach(([nm,col],i)=>{
-const a=-span/2+span*i/(n-1);
-g+=`<g transform="rotate(${a} 300 500)"><rect x="296" y="220" width="8" height="280" rx="4" fill="url(#metal)" opacity=".9"/><g transform="translate(300 150) scale(.72)">${tipSvg(col,shapes.Almond)}</g></g>`;
+const drawGrid=()=>{
+$("filters").innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t===tag}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+$("grid").innerHTML=sets.map((s,i)=>tag!=="All"&&s.tag!==tag?"":`<button type="button" data-i="${i}" aria-label="${esc(s.t)}, view details"><div class="ph"><img src="img/${s.img}.jpg" alt="${esc(s.d)}" loading="lazy"></div><div class="cap"><span>${esc(s.t)}</span><span>${esc(s.tag)}</span></div></button>`).join("");
+};
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b){tag=b.dataset.t;drawGrid()}});
+$("grid").addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+cur=+b.dataset.i;const s=sets[cur],sv=services[svcIdx(s.svc)];
+$("lbImg").src=`img/${s.img}.jpg`;$("lbImg").alt=s.d;
+$("lbTitle").textContent=s.t;$("lbDesc").textContent=s.d;
+$("lbSvc").textContent=s.svc;$("lbPrice").textContent="£"+sv.price;
+$("lb").showModal();
 });
-$("fan").innerHTML=defs+`<g transform="translate(8 10)" opacity=".18">${shades.map((_,i)=>{const a=-50+100*i/(n-1);return `<g transform="rotate(${a} 300 500) translate(300 150) scale(.72)"><path d="${shapes.Almond}" fill="#000"/></g>`}).join("")}</g>`+g+`<circle cx="300" cy="500" r="22" fill="url(#metal)"/><circle cx="300" cy="500" r="8" fill="#5c524e"/>`;
-};
-drawFan();
+$("lbClose").addEventListener("click",()=>$("lb").close());
+$("lb").addEventListener("click",e=>{if(e.target===$("lb"))$("lb").close()});
+$("lbBook").addEventListener("click",()=>{
+look=cur;const s=sets[cur];
+$("service").value=svcIdx(s.svc);sum();
+$("lookImg").src=`img/${s.img}.jpg`;$("lookName").textContent=s.t;$("look").classList.add("on");
+$("lb").close();$("book").scrollIntoView();
+});
+$("lookClear").addEventListener("click",()=>{look=-1;$("look").classList.remove("on")});
+drawGrid();
 
-const drawShade=()=>{
-const [nm,col,desc]=shades[shade];
-$("tip").innerHTML=defs+`<ellipse cx="6" cy="112" rx="58" ry="8" fill="#000" opacity=".08"/><g transform="scale(1.05)">${tipSvg(col,shapes[shape])}</g>`;
-$("shadeName").textContent=nm;$("shadeDesc").textContent=desc;
-$("sw").innerHTML=shades.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===shade}" data-i="${i}"></button>`).join("");
-$("shape").innerHTML=Object.keys(shapes).map(k=>`<button type="button" aria-pressed="${k===shape}" data-k="${k}">${k}</button>`).join("");
-$("shade").value=nm;
-};
-$("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(b){shade=+b.dataset.i;drawShade()}});
-$("shape").addEventListener("click",e=>{const b=e.target.closest("button");if(b){shape=b.dataset.k;drawShade()}});
+/* menu */
+const cats=[...new Set(services.map(s=>s.cat))];
+$("menu").innerHTML=cats.map(c=>`<div class="cat"><h3>${c}</h3>${services.filter(s=>s.cat===c).map(s=>`<div class="item"><div class="row"><b>${s.name}</b><span class="dots"></span><span class="price">£${s.price}</span></div><p>${s.d} ${s.min} min.</p></div>`).join("")}</div>`).join("");
+
+/* reviews: placeholders only */
+const star=`<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
+$("revs").innerHTML=["Google review","Instagram comment","Google review"].map(src=>`<div class="rev"><div class="stars" aria-hidden="true">${star.repeat(5)}</div><q>A real client review appears here once the salon connects its reviews.</q><div class="who">Client name · ${src}</div></div>`).join("");
 
 /* booking */
 $("service").innerHTML=services.map((s,i)=>`<option value="${i}">${s.name}, £${s.price}</option>`).join("");
-$("shade").innerHTML=shades.map(([n])=>`<option>${n}</option>`).join("")+"<option>Decide in studio</option>";
-drawShade();
 const pad=n=>String(n).padStart(2,"0");
 const now=new Date();
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -319,28 +391,50 @@ $("times").innerHTML=slots.map((t,i)=>{const taken=(seed+i*7)%4===0;return `<but
 $("times").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled){time=b.dataset.t;drawTimes()}});
 $("date").addEventListener("change",()=>{time="";drawTimes()});
 drawTimes();
-const sum=()=>{const s=services[$("service").value];$("total").textContent="£"+s.price;$("dur").textContent="about "+s.min+" min"};
+const sum=()=>{const s=services[$("service").value];$("tot").textContent="£"+s.price;$("rest").textContent="£"+Math.max(0,s.price-CONFIG.deposit)};
 $("service").addEventListener("change",sum);sum();
 
-$("form").addEventListener("submit",e=>{
+const showDone=(title,msg)=>{
+const old=$("form").querySelector(".done");if(old)old.remove();
+const box=document.createElement("div");box.className="done";
+const h=document.createElement("h3");h.textContent=title;
+const p=document.createElement("p");p.textContent=msg;
+box.append(h,p);$("form").prepend(box);box.scrollIntoView({block:"nearest"});
+};
+
+$("form").addEventListener("submit",async e=>{
 e.preventDefault();
 const miss=[];
 if(!$("name").value.trim())miss.push("your name");
+if(!/^\S+@\S+\.\S+$/.test($("email").value.trim()))miss.push("an email address");
 if(!/^[0-9 +()-]{7,}$/.test($("phone").value.trim()))miss.push("a mobile number");
 if(!$("date").value)miss.push("a date");
 if(!time)miss.push("a time");
 if(miss.length){$("err").textContent="Please add "+miss.join(", ")+".";return}
 $("err").textContent="";
 const s=services[$("service").value];
-const d=new Date($("date").value+"T12:00");
-const box=document.createElement("div");box.className="done";
-const h=document.createElement("h3");h.textContent="Request received";h.style.marginBottom="6px";
-const p=document.createElement("p");p.style.margin="0";
-p.textContent=`Thank you, ${$("name").value.trim()}. ${s.name} in ${$("shade").value}, ${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} at ${time}. On a live site this would go to the salon; this demo doesn't send anything.`;
-box.append(h,p);
-const old=$("form").querySelector(".done");if(old)old.remove();
-$("form").prepend(box);
-$("form").reset();time="";$("date").value=iso(tmr);drawTimes();sum();drawShade();
+const when=new Date($("date").value+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const booking={name:$("name").value.trim(),email:$("email").value.trim(),phone:$("phone").value.trim(),treatment:s.name,price:"£"+s.price,date:when,time,length:$("length").value,inspiration:look>=0?sets[look].t:"None",notes:$("notes").value.trim(),_subject:`New booking: ${s.name}, ${when} at ${time}`};
+
+if(!CONFIG.formspree){
+showDone("Demo booking",`${booking.name}, ${s.name} on ${when} at ${time}. On the live site this emails the studio and takes you to pay the £${CONFIG.deposit} deposit. This demo doesn't send anything or take payment.`);
+return;
+}
+const btn=$("submit");btn.disabled=true;btn.textContent="Sending…";
+try{
+const r=await fetch("https://formspree.io/f/"+encodeURIComponent(CONFIG.formspree),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(booking)});
+if(!r.ok)throw new Error(r.status);
+if(CONFIG.stripeLink){
+const u=new URL(CONFIG.stripeLink);
+u.searchParams.set("prefilled_email",booking.email);
+u.searchParams.set("client_reference_id",(booking.name+"-"+$("date").value+"-"+time).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,200));
+location.href=u.toString();
+}else{
+showDone("Request sent",`Thanks ${booking.name}. We've received your request for ${s.name} on ${when} at ${time} and will confirm by email.`);
+}
+}catch(err){
+$("err").textContent="Sorry, that didn't send. Please try again or call the studio.";
+}finally{btn.disabled=false;btn.textContent=`Continue to £${CONFIG.deposit} deposit`}
 });
 
 /* hours */
